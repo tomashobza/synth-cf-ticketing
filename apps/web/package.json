@@ -1,0 +1,23 @@
+{
+  "name": "@cf-ticketing/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "dev:worker": "vite build && wrangler dev",
+    "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.worker.json",
+    "types": "wrangler types --include-runtime=false",
+    "types:check": "wrangler types --include-runtime=false --check",
+    "test:unit": "vitest run --config vitest.unit.config.ts",
+    "test:integration": "vitest run --config vitest.config.ts",
+    "build": "vite build && wrangler deploy --dry-run --outdir dist-worker"
+  },
+  "dependencies": {
+    "@cf-ticketing/shared": "workspace:*"
+  },
+  "devDependencies": {
+    "happy-dom": "21.0.4",
+    "vite": "8.4.1"
+  }
+}
