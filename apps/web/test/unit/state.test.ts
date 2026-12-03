@@ -84,6 +84,24 @@ describe("seat picker", () => {
     ]);
   });
 
+  it("orders rows by the venue layout when given", () => {
+    const layout = {
+      sections: [
+        {
+          id: "Z",
+          name: "Front",
+          rows: [
+            { label: "2", seats: 1 },
+            { label: "1", seats: 1 },
+          ],
+        },
+        { id: "A", name: "Back", rows: [{ label: "1", seats: 1 }] },
+      ],
+    };
+    const rows = groupRows([seat("A-1-1"), seat("Z-1-1"), seat("Z-2-1")], layout);
+    expect(rows.map((r) => `${r.section}-${r.row}`)).toEqual(["Z-2", "Z-1", "A-1"]);
+  });
+
   it("warns about stranded single seats", () => {
     const state = toggleSeat(toggleSeat(createPicker(rowA, 4), "A-1-2").state, "A-1-3").state;
     expect(strandedSeats(state)).toEqual(["A-1-1"]);

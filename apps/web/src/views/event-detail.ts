@@ -34,7 +34,7 @@ export const eventDetailView =
       const selected = new Set(state.selected);
       const stranded = strandedSeats(state);
 
-      const rows = groupRows(state.seats.values()).map((group) =>
+      const rows = groupRows(state.seats.values(), venue.layout).map((group) =>
         h(
           "div",
           { class: "seat-row", "data-row": `${group.section}-${group.row}` },
