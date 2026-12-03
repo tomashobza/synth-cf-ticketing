@@ -1,0 +1,41 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "cf-ticketing-notifications",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-29",
+  "observability": { "enabled": true },
+  "dev": { "port": 8702, "inspector_port": 8712 },
+  "vars": {
+    "MAIL_PROVIDER": "fake",
+    "MAIL_FROM": "Tickets <tickets@cf-ticketing.local>",
+    "PUBLIC_BASE_URL": "http://localhost:8703"
+  },
+  "secrets": { "required": ["API_TOKEN_SECRET"] },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "notifications-db",
+      "database_id": "00000000-0000-4000-8000-000000000011",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "queues": {
+    "producers": [{ "binding": "NOTIFICATIONS", "queue": "ticketing-notifications" }],
+    "consumers": [
+      {
+        "queue": "ticketing-notifications",
+        "max_batch_size": 10,
+        "max_batch_timeout": 2,
+        "max_retries": 5,
+        "retry_delay": 10,
+        "dead_letter_queue": "ticketing-notifications-dlq"
+      },
+      {
+        "queue": "ticketing-notifications-dlq",
+        "max_batch_size": 10,
+        "max_batch_timeout": 2,
+        "max_retries": 3
+      }
+    ]
+  }
+}

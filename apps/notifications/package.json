@@ -1,0 +1,21 @@
+{
+  "name": "@cf-ticketing/notifications",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "db:migrate:local": "wrangler d1 migrations apply notifications-db --local",
+    "typecheck": "tsc --noEmit",
+    "types": "wrangler types --include-runtime=false",
+    "types:check": "wrangler types --include-runtime=false --check",
+    "test:unit": "vitest run --config vitest.unit.config.ts",
+    "test:integration": "vitest run --config vitest.config.ts",
+    "build": "wrangler deploy --dry-run --outdir dist"
+  },
+  "dependencies": {
+    "@cf-ticketing/shared": "workspace:*",
+    "hono": "4.13.23",
+    "valibot": "1.5.0"
+  }
+}

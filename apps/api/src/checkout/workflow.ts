@@ -1,6 +1,7 @@
 import { WorkflowEntrypoint, type WorkflowEvent, type WorkflowStep } from "cloudflare:workers";
 import { NonRetryableError } from "cloudflare:workflows";
 import type { Currency, NotificationMessage, VenueLayout } from "@cf-ticketing/shared";
+import { log } from "@cf-ticketing/shared";
 import { getEvent } from "../db/events.ts";
 import {
   getOrder,
@@ -10,7 +11,6 @@ import {
 } from "../db/orders.ts";
 import { voidTicketsForOrder } from "../db/tickets.ts";
 import { getVenue } from "../db/venues.ts";
-import { log } from "../http/log.ts";
 import { inventory } from "../inventory/client.ts";
 import { enqueueNotifications } from "../notify.ts";
 import { paymentProvider } from "../payments/index.ts";

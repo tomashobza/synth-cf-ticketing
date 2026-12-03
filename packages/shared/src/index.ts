@@ -2,6 +2,7 @@ export * from "./domain.ts";
 export * from "./encoding.ts";
 export * from "./ids.ts";
 export * from "./layout.ts";
+export * from "./log.ts";
 export * from "./messages.ts";
 export * from "./money.ts";
 export * from "./schemas.ts";

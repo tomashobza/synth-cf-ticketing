@@ -1,9 +1,9 @@
+import { errorFields, log } from "@cf-ticketing/shared";
 import { Hono } from "hono";
 import { cors } from "hono/cors";
 import { HTTPException } from "hono/http-exception";
 import { authenticate } from "./http/auth.ts";
 import { ApiError } from "./http/errors.ts";
-import { errorFields, log } from "./http/log.ts";
 import type { AppEnv } from "./http/types.ts";
 import { adminEventRoutes } from "./routes/admin-events.ts";
 import { adminOrderRoutes } from "./routes/admin-orders.ts";
