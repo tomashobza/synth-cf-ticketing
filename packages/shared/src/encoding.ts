@@ -2,7 +2,7 @@ const encoder = new TextEncoder();
 const decoder = new TextDecoder();
 
 export function utf8(value: string): Uint8Array<ArrayBuffer> {
-  return encoder.encode(value);
+  return new Uint8Array(encoder.encode(value));
 }
 
 export function fromUtf8(bytes: Uint8Array): string {

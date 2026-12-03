@@ -1,0 +1,43 @@
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "cf-ticketing-api",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-29",
+  "observability": { "enabled": true },
+  "dev": { "port": 8701, "inspector_port": 8711 },
+  "vars": {
+    "PAYMENT_PROVIDER": "fake",
+    "HOLD_TTL_SECONDS": "600",
+    "CHECKOUT_HOLD_TTL_SECONDS": "1800",
+    "LISTING_CACHE_TTL_SECONDS": "300",
+    "CORS_ORIGINS": "http://localhost:8703,http://localhost:8704"
+  },
+  "secrets": { "required": ["API_TOKEN_SECRET", "TICKET_SIGNING_SECRET"] },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "ticketing-db",
+      "database_id": "00000000-0000-4000-8000-000000000001",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "kv_namespaces": [
+    { "binding": "LISTINGS_CACHE", "id": "00000000000040008000000000000002" },
+    { "binding": "FAKE_PAYMENTS", "id": "00000000000040008000000000000003" }
+  ],
+  "r2_buckets": [{ "binding": "TICKETS", "bucket_name": "cf-ticketing-tickets" }],
+  "durable_objects": {
+    "bindings": [{ "name": "EVENT_INVENTORY", "class_name": "EventInventory" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["EventInventory"] }],
+  "workflows": [
+    {
+      "name": "cf-ticketing-checkout",
+      "binding": "CHECKOUT_WORKFLOW",
+      "class_name": "CheckoutWorkflow"
+    }
+  ],
+  "queues": {
+    "producers": [{ "binding": "NOTIFICATIONS", "queue": "ticketing-notifications" }]
+  }
+}

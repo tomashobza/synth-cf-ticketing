@@ -68,6 +68,7 @@ export interface Hold {
   holdId: string;
   eventId: string;
   seatIds: string[];
+  items: { seatId: string; priceCents: number }[];
   status: HoldStatus;
   orderId: string | null;
   amountCents: number;
