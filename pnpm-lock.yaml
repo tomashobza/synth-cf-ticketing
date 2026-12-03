@@ -178,12 +178,18 @@ importers:
       '@biomejs/biome':
         specifier: 2.6.10
         version: 2.6.10
+      '@cf-ticketing/shared':
+        specifier: workspace:*
+        version: link:packages/shared
       '@cloudflare/vitest-plugin':
         specifier: 1.10.2
         version: 1.10.2(@types/node@26.6.11)(vitest@5.1.2(@types/node@26.6.11)(happy-dom@21.0.4)(vite@8.4.1(@types/node@26.6.11)(esbuild@0.28.2)))
       '@cloudflare/workers-types':
         specifier: ^5.20261201.1
         version: 5.20261201.1
+      '@types/node':
+        specifier: 26.6.11
+        version: 26.6.11
       typescript:
         specifier: 6.0.3
         version: 6.0.3
@@ -1785,7 +1791,7 @@ snapshots:
 
   '@types/node-fetch@2.6.13':
     dependencies:
-      '@types/node': 18.19.130
+      '@types/node': 26.6.11
       form-data: 4.0.6
 
   '@types/node@18.19.130':

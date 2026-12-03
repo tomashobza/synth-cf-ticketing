@@ -1,9 +1,10 @@
 {
   "name": "cf-ticketing",
   "private": true,
+  "type": "module",
   "packageManager": "pnpm@12.21.0",
   "engines": {
-    "node": ">=24"
+    "node": ">=26"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.10",
@@ -11,6 +12,25 @@
     "@cloudflare/workers-types": "^5.20261201.1",
     "typescript": "6.0.3",
     "vitest": "5.1.2",
-    "wrangler": "4.170.0"
+    "wrangler": "4.170.0",
+    "@cf-ticketing/shared": "workspace:*",
+    "@types/node": "26.6.11"
+  },
+  "scripts": {
+    "setup:dev": "node scripts/setup-dev.ts",
+    "dev": "pnpm --filter @cf-ticketing/web exec vite build && wrangler dev -c apps/web/wrangler.jsonc -c apps/api/wrangler.jsonc -c apps/notifications/wrangler.jsonc --persist-to .wrangler/state",
+    "seed": "node scripts/seed.ts",
+    "lint": "biome lint .",
+    "format": "biome format --write .",
+    "format:check": "biome format .",
+    "check": "biome check .",
+    "typecheck": "pnpm -r --parallel typecheck && tsc --noEmit -p tsconfig.json",
+    "types": "pnpm -r types",
+    "types:check": "pnpm -r types:check",
+    "test": "pnpm test:unit && pnpm test:integration",
+    "test:unit": "pnpm -r test:unit",
+    "test:integration": "pnpm -r --workspace-concurrency=1 test:integration",
+    "test:e2e": "vitest run --config e2e/vitest.config.ts",
+    "build": "pnpm -r build"
   }
 }
